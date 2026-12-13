@@ -2,91 +2,106 @@
 
 # Mistrikit
 
-**Craft better. Code smarter.** Skills and agents that help AI coding tools write short, current, secure, well-designed code.
+**Craft better. Code smarter.** A free, open-source toolkit of practical skills and specialist agents for AI coding tools.
 
 [বাংলায় পড়ুন](README.bn.md)
 
-> Early release (0.1.0). The installer is tested; how much the skills improve a given tool still needs real-project trials.
+Mistrikit helps you share reusable instructions across your coding tools. Its zero-dependency CLI installs tool-ready skill and agent files into your project or user profile.
 
-## Install
+## Quick start
 
-Needs Node.js 22 or newer. Run inside your project.
+**Requirements:** Node.js 22 or newer.
 
-Install it in your project, then run the CLI:
-
-```bash
-npm install @mahinltd/mistrikit
-npx mistrikit add
-```
-
-Or run it once without adding it to your project:
+Mistrikit is currently available from GitHub:
 
 ```bash
-npx @mahinltd/mistrikit add
-npx github:mahinltd/mistrikit add
+# Preview the files first; this does not write anything
+npx github:mahinltd/mistrikit add --dry-run
+
+# Install for the tools you use
+npx github:mahinltd/mistrikit add --agent claude,codex
 ```
+
+Replace `claude,codex` with the tool names you use. If you omit `--agent`, Mistrikit detects tools from project markers; if it finds none, it defaults to Claude Code and Codex.
+
+To keep the CLI available on your machine, install the current GitHub version globally:
 
 ```bash
-npx mistrikit add --dry-run              # preview
-npx mistrikit add --agent claude,codex   # choose tools
-npx mistrikit add --global               # all your projects
-npx mistrikit status
-npx mistrikit remove
+npm install -g github:mahinltd/mistrikit
+mistrikit add
 ```
 
-Install the command globally with `npm install -g @mahinltd/mistrikit`.
-Without `--agent`, Mistrikit detects the tools your folder uses, and falls back to Claude Code and Codex.
+> **npm:** The package is prepared as `@mahinltd/mistrikit`, but is not published to npm yet. After publication, install it in a project with `npm install --save-dev @mahinltd/mistrikit` and run `npx mistrikit add`. You can also install it globally with `npm install -g @mahinltd/mistrikit`, or run it once with `npx @mahinltd/mistrikit add`.
 
-## Supported tools
+## What gets installed?
 
-| Tool | `--agent` | Skills | Agents |
+Mistrikit copies:
+
+- **9 skills**: focused, reusable guidance for engineering, frontend, backend, security, testing, debugging, dependencies, SVG icons, and motion.
+- **6 specialist agents**: architect, builder, reviewer, security auditor, debugger, and designer.
+
+Skills use the open Agent Skills format. Agents are converted to the format each supported tool expects. The tool reads these files when you start or refresh a session; Mistrikit does not run an AI model for you.
+
+| Tool | `--agent` name | Skills | Agents |
 | --- | --- | --- | --- |
-| Claude Code | `claude` | yes | yes |
-| Codex | `codex` | yes | yes |
-| Gemini CLI | `gemini` | yes | yes |
-| Antigravity | `antigravity` | yes | no |
-| Cursor | `cursor` | yes | yes |
-| GitHub Copilot | `copilot` | yes | project only |
+| Claude Code | `claude` | Yes | Yes |
+| Codex | `codex` | Yes | Yes |
+| Gemini CLI | `gemini` | Yes | Yes |
+| Antigravity | `antigravity` | Yes | No |
+| Cursor | `cursor` | Yes | Yes |
+| GitHub Copilot | `copilot` | Yes | Project only |
 
-For Google AI Studio and other chat tools, paste the exported text as instructions:
+See [compatibility details and file locations](docs/COMPATIBILITY.md). For Google AI Studio and other chat tools without skill folders, use `export` below.
 
-```bash
-npx mistrikit export > mistrikit-prompt.md
-```
+## CLI commands
 
-For cloud sessions (Codex cloud, Claude Code on the web), run `add` in the project and commit the files.
-Details and sources are in [docs/COMPATIBILITY.md](docs/COMPATIBILITY.md).
+The examples use the GitHub version until the npm package is published. Add options after `add` as needed.
 
-## Skills
-
-| Skill | Use |
+| Command | What it does |
 | --- | --- |
-| `mistrikit-engineer` | Core rules for short readable code, safe changes, and honest reports |
-| `mistrikit-frontend` | Design system and responsive, accessible UI |
-| `mistrikit-svg-icons` | Hand-drawn SVG icons |
-| `mistrikit-motion` | Purposeful animation |
-| `mistrikit-security` | Defensive security |
-| `mistrikit-dependencies` | Current, verified packages |
-| `mistrikit-testing` | Tests and verification |
-| `mistrikit-debugging` | Root-cause fixes |
-| `mistrikit-backend` | APIs and databases |
+| `npx github:mahinltd/mistrikit add --dry-run` | Preview planned changes without writing files |
+| `npx github:mahinltd/mistrikit add --agent claude,codex` | Install for selected tools |
+| `npx github:mahinltd/mistrikit add --global --agent claude` | Install into your home profile for use across projects |
+| `npx github:mahinltd/mistrikit add --skill mistrikit-security` | Install one skill only (no agents) |
+| `npx github:mahinltd/mistrikit list` | List included skills, agents, and tool names |
+| `npx github:mahinltd/mistrikit status` | Show files tracked by the Mistrikit install |
+| `npx github:mahinltd/mistrikit remove` | Remove unchanged files from the project install |
+| `npx github:mahinltd/mistrikit export > mistrikit-prompt.md` | Combine skills into a prompt for tools such as Google AI Studio |
 
-## Agents
+Use `remove --global` to remove a global install. `--skill` accepts comma-separated skill names. Run `mistrikit --help` for the full options after installing the CLI globally.
 
-`mistrikit-architect`, `mistrikit-builder`, `mistrikit-reviewer`, `mistrikit-security-auditor`,
-`mistrikit-debugger`, `mistrikit-designer`.
+## Safe by design
 
-## Safety
+- Mistrikit has no runtime dependencies, install scripts, telemetry, or network calls in its CLI. `npx` needs a connection to fetch Mistrikit from GitHub.
+- Files that differ from Mistrikit are kept. Use `--force` only if you intend to replace them; a backup is saved first.
+- `remove` deletes only unchanged files recorded by Mistrikit.
+- Your `AGENTS.md`, `CLAUDE.md`, settings, and other unrelated files are not edited.
+- Project installs are recorded in `.mistrikit/manifest.json` so later updates and removal can identify Mistrikit's files.
 
-- No dependencies, install scripts, telemetry, or network requests in the CLI.
-- Files that differ from ours are kept. `--force` backs them up first.
-- `remove` deletes only unchanged files that Mistrikit installed.
-- Your `AGENTS.md`, `CLAUDE.md`, and settings files are never edited.
+Restart or refresh your coding tool after installing so it discovers the new files. Review agent output as you would any AI-generated work; skills are guidance, not a guarantee.
 
-Skills are guidance to a model, not a guarantee. Review what your agent produces.
+## Skills and agents
+
+| Skill | Focus |
+| --- | --- |
+| `mistrikit-engineer` | Careful, small, verified engineering changes |
+| `mistrikit-frontend` | Responsive, accessible interface design |
+| `mistrikit-backend` | APIs, databases, and background jobs |
+| `mistrikit-security` | Defensive security practices |
+| `mistrikit-testing` | Focused tests and reliable verification |
+| `mistrikit-debugging` | Reproducing issues and fixing root causes |
+| `mistrikit-dependencies` | Choosing current, maintained packages |
+| `mistrikit-svg-icons` | Accessible, hand-drawn SVG icons |
+| `mistrikit-motion` | Purposeful, accessible motion |
+
+Agents: `mistrikit-architect`, `mistrikit-builder`, `mistrikit-reviewer`, `mistrikit-security-auditor`, `mistrikit-debugger`, and `mistrikit-designer`.
+
+## Contributing
+
+Issues and pull requests are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) before making a change. Please report security concerns using [SECURITY.md](SECURITY.md).
 
 ## License
 
 [MIT](LICENSE)
 
-[GitHub](https://github.com/mahinltd/mistrikit) · [npm](https://www.npmjs.com/package/@mahinltd/mistrikit)
+[GitHub repository](https://github.com/mahinltd/mistrikit)
