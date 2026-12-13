@@ -2,19 +2,26 @@
 
 > Mistrikit — Universal AI Engineering Toolkit. Skills and specialist agents for AI coding tools.
 
-Official repository: https://github.com/mahinltd/mistrikit
+Official GitHub repository: https://github.com/mahinltd/mistrikit
+Official npm package: https://www.npmjs.com/package/@mahinltd/mistrikit
+Current release: `@mahinltd/mistrikit@0.1.0`
 
 ## Start here
 
 - [README](README.md): Product overview and quick start.
-- [Installation guide](docs/INSTALLATION.md): Verified install methods, AI-assistant workflow, update, uninstall, security, and troubleshooting.
+- [Installation guide](docs/INSTALLATION.md): npm, npx, pnpm dlx, GitHub, verification, update, uninstall, security, and troubleshooting.
 - [Compatibility](docs/COMPATIBILITY.md): Supported adapters, file locations, limitations, and official sources.
 - [Security policy](SECURITY.md): Vulnerability reporting and security commitments.
-- [Contributing](CONTRIBUTING.md): Development and contribution rules.
+- [Contributing](CONTRIBUTING.md): Development and release process.
 
-## Current status
+## Quick install
 
-- Current verified install methods: GitHub via npx, GitHub via pnpm dlx, and Git clone plus global npm install.
-- The npm package `@mahinltd/mistrikit` is configured but not published. Check registry and scope ownership before publication.
-- Yarn, Bun, Homebrew, Scoop, Winget, native Linux packages, and Docker are not currently claimed as supported.
-- AI assistants need repository access, suitable tools, and user authorization; Mistrikit is not automatically discoverable by every model.
+```bash
+npm install --global @mahinltd/mistrikit@0.1.0
+mistrikit add --agent claude
+mistrikit verify
+```
+
+The CLI also supports a verified one-time npm invocation with `npx` and `pnpm dlx`. Yarn and Bun workflows are not currently verified or claimed as supported.
+
+Mistrikit has 12 skills and 7 agents. Bundled configuration adapters target Claude Code, Codex, Gemini CLI, Cursor, GitHub Copilot, and Antigravity (skills only); consult the compatibility guide for limits. AI assistants need repository access, suitable tools, and user authorization; Mistrikit is not automatically discoverable by every model.

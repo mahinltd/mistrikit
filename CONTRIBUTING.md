@@ -24,3 +24,10 @@ node bin/mistrikit.js add --dry-run
 - Test its project/global destinations and generated agent format in `test/mistrikit.test.js`.
 - Update `docs/COMPATIBILITY.md` with official sources and clearly state any limits.
 - Keep the installer independent of tool-specific branching; do not add a dependency or network call.
+
+## Preparing a release
+
+- Keep `package.json` and `CHANGELOG.md` aligned. Add release notes and the intended version before a release; do not rewrite an already published version.
+- Before requesting release approval, run `npm test` and `npm pack --dry-run`, inspect the tarball contents, and verify the package metadata and CLI entry point.
+- Publishing is a maintainer action and is never part of routine CI. Obtain explicit approval, publish the chosen version once, then verify the exact version and tarball metadata from the npm registry.
+- After registry verification, create the matching Git tag and GitHub release notes. Do not publish another version to correct documentation; include the correction in the next approved release.
