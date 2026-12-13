@@ -1,20 +1,28 @@
 ---
 name: mistrikit-dependencies
-description: Choose, add, or upgrade packages using current, maintained versions verified from the registry. Use before installing any dependency, pinning a version, or using an unfamiliar library API.
+description: Evaluate, add, remove, or upgrade a package or other third-party dependency. Use before installing an unfamiliar package or relying on a version-specific API.
 ---
 
 # Mistrikit Dependencies
 
-Your memory of versions is out of date. Look them up.
+Dependency versions and maintenance status change. Verify current facts from the package registry and official documentation instead of relying on memory.
 
-1. **Need it?** Prefer the standard library or an installed package.
-2. **Check the registry**, for example `npm view <pkg> version deprecated time.modified repository`,
-   `pip index versions <pkg>`, or `cargo info <pkg>`.
-3. **Reject** deprecated, abandoned, or lookalike-named packages. Check license, install scripts, and advisories.
-4. **Use the latest stable release that is compatible** with the project's runtime. No pre-releases unless asked.
-5. **Install with the project's package manager** (follow the lockfile present).
-6. **Read the docs for that version** before using its API.
-7. **Verify**: build, test, and audit.
+## Decide whether to depend on it
 
-Never upgrade a major version silently. Explain the breaking changes and ask first.
-If you cannot reach the registry, say the version is unverified.
+1. Confirm the need and compare the standard library, existing dependencies, and a small local implementation.
+2. Search the project's existing dependency tree and follow its package manager and lockfile.
+3. For a candidate, inspect the exact package identity, repository, maintainers, latest stable version, supported runtime, license, deprecation status, and recent maintenance.
+4. Review install/lifecycle scripts, transitive dependencies, known advisories, and any permissions or network access it needs.
+5. Check the official docs for the exact version before using its API. Avoid lookalike or typosquatted names.
+
+## Make the change safely
+
+- Choose the smallest stable version compatible with the project; do not silently upgrade a major version or broaden the version range.
+- Use the repository's package manager to update the manifest and lockfile together.
+- Do not run package install scripts with elevated privileges. Explain unusual scripts or new runtime dependencies.
+- For a removal, search for all imports, configuration, scripts, and documentation that depend on the package.
+- If registry or documentation access is unavailable, do not describe the version or API as verified.
+
+## Verify
+
+Run the relevant install/lockfile check, tests, and build. Run the ecosystem's audit command when available and interpret results rather than treating a clean audit as a security guarantee. Report the package/version, reason for selection, checks run, and any unresolved risk.

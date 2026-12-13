@@ -2,6 +2,7 @@
 
 Paths checked against public documentation in December 2026. Tools change, so recheck before each release.
 "Checked" means the documented location, not a live test inside the tool.
+The CI matrix uses the current hosted Windows, macOS, and Ubuntu runners; it does not separately certify every release of Windows 10/11 or Linux distribution.
 
 | Tool | Project skills | Global skills | Project agents | Global agents |
 | --- | --- | --- | --- | --- |

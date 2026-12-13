@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { execFile } from "node:child_process";
+import { createHash } from "node:crypto";
 import { mkdir, mkdtemp, readdir, readFile, rm, symlink, writeFile } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
@@ -7,7 +8,7 @@ import { test } from "node:test";
 import { fileURLToPath } from "node:url";
 import { promisify } from "node:util";
 import { loadAgents, loadSkills, parse, renderAgent } from "../src/content.js";
-import { install, isManagedPath, uninstall } from "../src/install.js";
+import { install, isManagedPath, uninstall, verifyInstallation } from "../src/install.js";
 
 const run = promisify(execFile);
 const cli = fileURLToPath(new URL("../bin/mistrikit.js", import.meta.url));
@@ -35,8 +36,13 @@ test("installs skills and agents in each tool's folder", async (t) => {
   await install(options(base));
   await readFile(path.join(base, skill));
   await readFile(path.join(base, ".agents/skills/mistrikit-security/SKILL.md"));
+  await readFile(path.join(base, ".claude/skills/mistrikit-accessibility/SKILL.md"));
+  await readFile(path.join(base, ".agents/skills/mistrikit-database/SKILL.md"));
+  await readFile(path.join(base, ".claude/skills/mistrikit-devops/SKILL.md"));
   await readFile(path.join(base, ".claude/agents/mistrikit-reviewer.md"));
+  await readFile(path.join(base, ".claude/agents/mistrikit-test-engineer.md"));
   await readFile(path.join(base, ".codex/agents/mistrikit-reviewer.toml"));
+  await readFile(path.join(base, ".codex/agents/mistrikit-test-engineer.toml"));
 });
 
 test("running twice changes nothing", async (t) => {
@@ -89,6 +95,48 @@ test("refuses to write through a symlink in a project", async (t) => {
   assert.deepEqual(await readdir(outside), []);
 });
 
+test("refuses a symlinked project manifest directory", async (t) => {
+  const base = await sandbox(t);
+  const outside = await sandbox(t);
+  await symlink(outside, path.join(base, ".mistrikit"), "junction");
+  await assert.rejects(install(options(base)), /symlink/);
+  await assert.rejects(uninstall({ base, scope: "project" }), /symlink/);
+  assert.deepEqual(await readdir(outside), []);
+});
+
+test("verifies installed files and reports user edits", async (t) => {
+  const base = await sandbox(t);
+  await install(options(base, { skillNames: ["mistrikit-testing"] }));
+  const results = await verifyInstallation({ base, scope: "project" });
+  assert.ok(results.length > 0);
+  assert.ok(results.every(({ status }) => status === "ok"));
+
+  await writeFile(path.join(base, skill.replace("mistrikit-engineer", "mistrikit-testing")), "user edit");
+  const updated = await verifyInstallation({ base, scope: "project" });
+  assert.ok(updated.some(({ status }) => status === "modified"));
+});
+
+test("resumes a file completed before its manifest update", async (t) => {
+  const base = await sandbox(t);
+  const target = ".claude/skills/mistrikit-testing/SKILL.md";
+  const item = (await loadSkills()).find(({ name }) => name === "mistrikit-testing");
+  const digest = createHash("sha256").update(item.text).digest("hex");
+  await mkdir(path.join(base, path.dirname(target)), { recursive: true });
+  await writeFile(path.join(base, target), item.text);
+  await mkdir(path.join(base, ".mistrikit"), { recursive: true });
+  await writeFile(
+    path.join(base, ".mistrikit/manifest.json"),
+    JSON.stringify({ files: {}, pending: { [target]: { hash: digest, previousHash: null } } }),
+  );
+
+  await install(options(base, { skillNames: ["mistrikit-testing"] }));
+
+  const manifest = JSON.parse(await readFile(path.join(base, ".mistrikit/manifest.json"), "utf8"));
+  assert.equal(manifest.files[target], digest);
+  assert.deepEqual(manifest.pending, {});
+  assert.ok((await verifyInstallation({ base, scope: "project" })).every(({ status }) => status === "ok"));
+});
+
 test("global scope uses global folders", async (t) => {
   const base = await sandbox(t);
   await install({ base, scope: "global", tools: ["antigravity"] });
@@ -116,8 +164,13 @@ test("parses Windows line endings", () => {
 
 test("CLI runs, and fails clearly on bad input", async (t) => {
   const cwd = await sandbox(t);
+  const doctor = await run(process.execPath, [cli, "doctor"], { cwd });
+  assert.match(doctor.stdout, /Operating system:/);
+  assert.match(doctor.stdout, /Default install targets: Claude Code, Codex/);
   const { stdout } = await run(process.execPath, [cli, "add", "-a", "all"], { cwd });
   assert.match(stdout, /Done/);
+  const verified = await run(process.execPath, [cli, "verify"], { cwd });
+  assert.match(verified.stdout, /All files match/);
   await assert.rejects(run(process.execPath, [cli, "add", "-a", "toString"], { cwd }), /Unknown agent/);
   await assert.rejects(run(process.execPath, [cli, "remove", "-a", "claude"], { cwd }), /whole install/);
   const exported = await run(process.execPath, [cli, "export", "-s", "mistrikit-engineer"], { cwd });

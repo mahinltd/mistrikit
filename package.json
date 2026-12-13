@@ -1,7 +1,7 @@
 {
   "name": "@mahinltd/mistrikit",
   "version": "0.1.0",
-  "description": "Skills and agents that help AI coding tools write short, current, secure, well-designed code.",
+  "description": "Universal AI engineering toolkit with reusable skills and specialist agents for AI coding tools.",
   "type": "module",
   "repository": {
     "type": "git",
@@ -12,11 +12,11 @@
     "url": "https://github.com/mahinltd/mistrikit/issues"
   },
   "bin": { "mistrikit": "bin/mistrikit.js" },
-  "files": ["bin", "src", "skills", "agents", "assets", "docs", "README.bn.md", "CHANGELOG.md"],
+  "files": ["bin", "src", "skills", "agents", "assets", "docs", "README.bn.md", "CHANGELOG.md", "llms.txt"],
   "publishConfig": { "access": "public" },
   "engines": { "node": ">=22" },
   "scripts": { "test": "node --test" },
-  "keywords": ["agent-skills", "ai-agents", "claude-code", "codex", "gemini-cli", "antigravity", "cursor", "copilot"],
+  "keywords": ["mistrikit", "ai-engineering", "agent-skills", "ai-agents", "claude-code", "codex", "gemini-cli", "antigravity", "cursor", "copilot"],
   "license": "MIT",
   "author": "Mridul Ishaque Molla"
 }

@@ -1,0 +1,20 @@
+# Mistrikit
+
+> Mistrikit — Universal AI Engineering Toolkit. Skills and specialist agents for AI coding tools.
+
+Official repository: https://github.com/mahinltd/mistrikit
+
+## Start here
+
+- [README](README.md): Product overview and quick start.
+- [Installation guide](docs/INSTALLATION.md): Verified install methods, AI-assistant workflow, update, uninstall, security, and troubleshooting.
+- [Compatibility](docs/COMPATIBILITY.md): Supported adapters, file locations, limitations, and official sources.
+- [Security policy](SECURITY.md): Vulnerability reporting and security commitments.
+- [Contributing](CONTRIBUTING.md): Development and contribution rules.
+
+## Current status
+
+- Current verified install methods: GitHub via npx, GitHub via pnpm dlx, and Git clone plus global npm install.
+- The npm package `@mahinltd/mistrikit` is configured but not published. Check registry and scope ownership before publication.
+- Yarn, Bun, Homebrew, Scoop, Winget, native Linux packages, and Docker are not currently claimed as supported.
+- AI assistants need repository access, suitable tools, and user authorization; Mistrikit is not automatically discoverable by every model.

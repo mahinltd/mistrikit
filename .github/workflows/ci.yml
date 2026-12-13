@@ -18,4 +18,7 @@ jobs:
         with:
           node-version: ${{ matrix.node }}
       - run: npm test
+      - run: npm install --global .
+      - run: mistrikit --version
+      - run: mistrikit add --dry-run --agent all
       - run: npm pack --dry-run

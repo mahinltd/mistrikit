@@ -1,50 +1,38 @@
 ---
 name: mistrikit-frontend
-description: Design and build user interfaces for web, desktop, and mobile with a consistent design system, responsive layout, and accessibility. Use when creating or changing any screen, page, component, or style.
+description: Design, implement, or review user interfaces for web, desktop, or mobile products. Use for screens, components, interaction, or styling.
 ---
 
 # Mistrikit Frontend
 
+Build interfaces that fit the product, communicate state clearly, work across input methods, and remain usable at supported sizes. Reuse the repository's framework and design system.
+
 ## Discover before designing
 
-Find the brand assets, design tokens, components, fonts, and framework already in use, and reuse them.
-If there is no system, propose one from the product, audience, content density, and platform.
+- Find project instructions, brand assets, design tokens, components, fonts, routing, and the supported browser/device matrix.
+- Identify the user, task, content hierarchy, and existing screen patterns before choosing a visual direction.
+- If no design system exists, establish a small consistent set of tokens and explain significant assumptions.
+- Do not add a UI dependency before checking existing components and platform APIs.
 
-## Avoid the generic AI look
+## Design and implementation
 
-Do not default to purple-blue gradients, glow, random accent colors, heavy glassmorphism,
-identical rounded cards, or huge empty hero sections. Any of these is fine when the brand asks for it.
+- Avoid generic visual defaults: do not add gradients, glow, glass effects, oversized empty heroes, or repeated cards unless they serve the brand and task.
+- Use semantic elements and native platform behavior. Keep components focused; do not add abstractions that only pass props or calls through.
+- Give controls clear names, labels, focus states, and appropriate disabled/selected states.
+- Cover loading, empty, error, success, and partial-data states where applicable. Explain validation errors beside the affected input.
+- Use a consistent type, spacing, color, radius, and elevation scale. Name colors by role rather than scattering raw values.
+- Keep text readable and layout responsive. Start with a narrow viewport around 360 CSS pixels, then check intermediate and wide layouts against project support.
+- Support keyboard interaction and visible focus. Use sufficiently large touch targets; never make hover the only way to discover an action.
+- Respect safe areas, on-screen keyboards, zoom, reduced motion, and the product's localization and writing direction.
 
-## Tokens
+## Accessibility
 
-Name colors by role, never scatter raw hex values:
-`brand.primary|secondary|accent`, `surface.canvas|default|raised`, `text.primary|secondary|inverse`,
-`border.default|strong`, `focus.ring`, `status.success|warning|danger|info`.
-Keep one scale each for spacing, type, radius, and elevation. Support light and dark when the product needs it.
+Use semantic structure, accessible names, correct page language, keyboard navigation, visible focus, and sufficient contrast. Do not rely on color alone. Target WCAG 2.2 AA where appropriate, and use `mistrikit-accessibility` for a dedicated audit.
 
-## Components and states
+## Verify and report
 
-Buttons, inputs, navigation, cards, tables, dialogs, menus, and alerts each need:
-default, hover, active, focus-visible, disabled, and selected.
-Every data view needs loading, empty, error, and success states.
+- Run the app and inspect the changed experience at relevant sizes and states when tools are available.
+- Test keyboard-only use and the project's supported browsers/devices. Use automated accessibility checks as a supplement, not proof of conformance.
+- If visual inspection or a device/browser check was not possible, say so plainly.
 
-## Responsive and cross-platform
-
-- Start from a narrow screen (360px), then tablet, then desktop. No horizontal page scroll.
-- Touch targets at least 44px. Never make hover the only way to reach something.
-- Respect safe areas, on-screen keyboards, and each platform's navigation conventions.
-- Prefer platform features (semantic HTML, `<dialog>`, CSS grid, container queries) over libraries,
-  after checking they work in the browsers the project supports.
-- A web page is not a native app; do not call it one.
-
-## Accessibility (WCAG 2.2 AA)
-
-Semantic structure, labels on every control, full keyboard use, visible focus, 4.5:1 text contrast,
-zoom to 200% without loss, and never color as the only signal. Set the page language.
-Choose fonts that cover the script being displayed (for Bangla, a font with full conjunct support).
-
-## Check before reporting
-
-Open the UI and look at it at narrow and wide sizes, with keyboard only. If you cannot run it, say so.
-
-Related: `mistrikit-svg-icons`, `mistrikit-motion`.
+Related: `mistrikit-accessibility`, `mistrikit-svg-icons`, `mistrikit-motion`, `mistrikit-testing`.

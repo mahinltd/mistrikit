@@ -1,43 +1,41 @@
 ---
 name: mistrikit-security
-description: Defensive security rules for code that handles users, input, data, files, payments, secrets, or networks. Use when building or reviewing authentication, APIs, database queries, uploads, or deployment settings.
+description: Design or defensively review code that handles identity, permissions, user input, sensitive data, files, payments, or networks.
 ---
 
 # Mistrikit Security
 
-A defensive baseline, not a certification. Never call software secure because a checklist passed.
+Use this as a defensive engineering baseline, not a certification. Never call software secure merely because a checklist or scanner passed.
 
-## Threat model first
+## Scope and trust boundaries
 
-Name the assets, who can reach them, where trust changes, and how each entry point could be abused.
+Before changing or reviewing code, identify the assets, actors, entry points, trust boundaries, and sensitive actions. Trace untrusted data to the operation that uses it. Stay within systems and tests the user is authorized to assess; do not probe live third-party targets.
 
-## Access
+## Identity and authorization
 
-- Enforce authorization on the server for every protected object and action. Deny by default.
-- Check ownership on every record lookup (IDOR). Client role flags and hidden URLs are not protection.
-- Hash passwords with Argon2id or the framework's current recommendation.
-- Sessions: rotate on login, expire, and set `HttpOnly`, `Secure`, `SameSite` cookies.
-- Rate-limit login, reset, OTP, and costly actions. Require stronger checks for admin actions.
+- Enforce authorization on the server for every protected object and action. Deny by default and check ownership on each object lookup; client roles and hidden URLs are not controls.
+- Use the framework's current password hashing and session guidance. Protect session cookies with appropriate `HttpOnly`, `Secure`, and `SameSite` settings; rotate or invalidate sessions at privilege changes.
+- Rate-limit authentication, recovery, OTP, and costly actions. Require stronger checks for sensitive administrative operations.
 
-## Input and output
+## Input, output, and state
 
-- Validate type, size, and shape on the server. Use parameterized queries or a safe ORM.
-- Encode output for its context. Avoid raw HTML injection and `eval`.
-- Add CSRF protection to cookie-authenticated changes. Keep CORS narrow; it is not authentication.
-- Uploads: allowlist types, verify content, limit size, rename, store outside executable paths.
-- Server-side URL fetching: block internal and metadata addresses (SSRF).
+- Validate type, size, structure, and allowed values at the server boundary. Use parameterized queries or safe data APIs.
+- Encode output for its context. Avoid raw HTML insertion, shell interpolation, `eval`, and unsafe deserialization.
+- For cookie-authenticated changes, use the framework's CSRF protections. Keep CORS origins narrow; CORS is not authentication.
+- For uploads, allowlist formats, inspect actual content, enforce size limits, generate safe names, and store outside executable locations.
+- For server-side URL fetching, defend against SSRF, including redirects, DNS resolution, private and metadata addresses, and scheme confusion.
+- Consider race conditions, replay, and idempotency around money, permissions, inventory, and callbacks. Calculate prices and access decisions on the server.
 
-## Money and state
+## Secrets, privacy, and supply chain
 
-Calculate prices and permissions on the server. Make payment callbacks verified and idempotent.
+- Never place secrets in source, logs, client bundles, examples, or test output. Use the project's approved secret manager or environment configuration.
+- Collect and retain only necessary data. Return safe errors without stack traces or sensitive identifiers.
+- Review dependency provenance, lifecycle scripts, licenses, and advisories using the project's ecosystem tools. Do not add a package merely to avoid a small, safe implementation.
 
-## Secrets, data, supply chain
+## Verify and report
 
-- Secrets live in environment variables or a secret manager, never in code, logs, or client bundles.
-- Collect only needed data. Return safe errors without stack traces.
-- Commit the lockfile, run the ecosystem's audit tool, and review new dependencies.
+- Prefer focused tests for the trust boundary and relevant negative cases. Use safe local fixtures; do not use real accounts, secrets, or production data.
+- Report each finding with affected file/location, concrete impact, a plausible scenario, and a practical fix. Separate confirmed findings from hypotheses.
+- State the scope, commands, and important areas not checked. Never claim certification or complete security.
 
-## Verify
-
-Run safe, authorized tests only, including "another user tries this". Use OWASP ASVS and the OWASP Top 10
-as references. Report what was tested and what was not. Do not produce offensive exploit instructions.
+Related: `mistrikit-testing`, `mistrikit-backend`, `mistrikit-database`, `mistrikit-dependencies`.

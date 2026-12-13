@@ -5,7 +5,7 @@ import os from "node:os";
 import path from "node:path";
 import { parseArgs } from "node:util";
 import { loadAgents, loadSkills } from "../src/content.js";
-import { install, readManifest, uninstall } from "../src/install.js";
+import { install, readManifest, uninstall, verifyInstallation } from "../src/install.js";
 import { targets } from "../src/targets.js";
 
 const help = `
@@ -16,7 +16,9 @@ Usage: mistrikit <command> [options]
 Commands:
   add       Install or update skills and agents (alias: init)
   list      Show available skills, agents, and tools
+  doctor    Show runtime, package-manager, and project-marker detection
   status    Show installed files
+  verify    Check installed files against the Mistrikit manifest
   remove    Remove files Mistrikit installed and you did not edit
   export    Print skills as one prompt (for Google AI Studio and similar)
 
@@ -32,6 +34,12 @@ Options:
 
 const split = (value) => value?.split(",").map((v) => v.trim()).filter(Boolean);
 
+function detectTools(base) {
+  return Object.keys(targets).filter((name) =>
+    targets[name].detect.some((marker) => existsSync(path.join(base, marker))),
+  );
+}
+
 function chooseTools(requested, base) {
   if (requested?.includes("all")) return Object.keys(targets);
   if (requested) {
@@ -39,10 +47,13 @@ function chooseTools(requested, base) {
     if (unknown.length) throw new Error(`Unknown agent: ${unknown.join(", ")}`);
     return requested;
   }
-  const found = Object.keys(targets).filter((name) =>
-    targets[name].detect.some((marker) => existsSync(path.join(base, marker))),
-  );
+  const found = detectTools(base);
   return found.length ? found : ["claude", "codex"];
+}
+
+function packageManager() {
+  const userAgent = process.env.npm_config_user_agent;
+  return userAgent?.split(" ")[0] ?? "unknown (not launched by a package manager)";
 }
 
 async function main() {
@@ -72,6 +83,18 @@ async function main() {
   const dryRun = values["dry-run"];
   const skillNames = split(values.skill);
 
+  if (command === "doctor") {
+    const detected = detectTools(base);
+    const selected = detected.length ? detected : ["claude", "codex"];
+    console.log(`Node.js: ${process.version} (requires 22+)`);
+    console.log(`Operating system: ${os.platform()} ${os.release()}`);
+    console.log(`Package manager: ${packageManager()}`);
+    console.log(`Project markers: ${detected.length ? detected.map((t) => targets[t].label).join(", ") : "none"}`);
+    console.log(`Default install targets: ${selected.map((t) => targets[t].label).join(", ")}`);
+    console.log("Detection checks project markers; it does not scan installed applications.");
+    return;
+  }
+
   if (command === "add" || command === "init") {
     const tools = chooseTools(split(values.agent), base);
     const plan = await install({ base, scope, tools, skillNames, dryRun, force: values.force });
@@ -90,8 +113,19 @@ async function main() {
     return console.log(plan.length ? (dryRun ? "Dry run: nothing was removed." : "Done.") : "Nothing installed.");
   }
   if (command === "status") {
-    const files = Object.keys((await readManifest(base)).files);
+    const files = Object.keys((await readManifest(base, scope)).files);
     return console.log(files.length ? files.join("\n") : "Nothing installed.");
+  }
+  if (command === "verify") {
+    const results = await verifyInstallation({ base, scope });
+    if (!results.length) {
+      process.exitCode = 1;
+      return console.log("Nothing installed to verify.");
+    }
+    for (const { status, file } of results) console.log(`${status.padEnd(8)}${file}`);
+    const failed = results.some(({ status }) => status !== "ok");
+    if (failed) process.exitCode = 1;
+    return console.log(failed ? "Verification found missing, modified, or incomplete files." : "All files match.");
   }
   if (command === "list") {
     const show = (title, items) =>
