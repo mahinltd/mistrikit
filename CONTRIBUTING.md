@@ -29,5 +29,7 @@ node bin/mistrikit.js add --dry-run
 
 - Keep `package.json` and `CHANGELOG.md` aligned. Add release notes and the intended version before a release; do not rewrite an already published version.
 - Before requesting release approval, run `npm test` and `npm pack --dry-run`, inspect the tarball contents, and verify the package metadata and CLI entry point.
+- Before publishing a prepared candidate, replace its "prepared; not published" changelog marker with the release date and recheck all version-sensitive documentation.
 - Publishing is a maintainer action and is never part of routine CI. Obtain explicit approval, publish the chosen version once, then verify the exact version and tarball metadata from the npm registry.
-- After registry verification, create the matching Git tag and GitHub release notes. Do not publish another version to correct documentation; include the correction in the next approved release.
+- After registry verification, verify the embedded README with `npm view @mahinltd/mistrikit readme`, then create the matching Git tag and GitHub release notes.
+- Do not publish a version automatically or overwrite a published version. Documentation corrections to an existing release must be included in the next approved version.

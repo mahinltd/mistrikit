@@ -6,7 +6,7 @@
 
 **Official npm package:** <https://www.npmjs.com/package/@mahinltd/mistrikit>
 
-**Current release:** `@mahinltd/mistrikit@0.1.0`
+**Latest published version:** Check with `npm view @mahinltd/mistrikit version`.
 
 Mistrikit installs reusable skills and specialist agent profiles for AI coding tools. It writes the selected tool's documented skill and agent directories, plus `.mistrikit/manifest.json` to track its own files. It does not install an AI application or run a model.
 
@@ -21,9 +21,9 @@ Mistrikit installs reusable skills and specialist agent profiles for AI coding t
 
 | Method | Command | Verification |
 | --- | --- | --- |
-| npm global install | `npm install --global @mahinltd/mistrikit@0.1.0` | Tested from npm on Windows with Node.js 26 |
-| npm one-time run | `npx --yes @mahinltd/mistrikit@0.1.0 add --agent claude` | Tested in a clean consumer directory on Windows with Node.js 26 |
-| pnpm one-time run | `pnpm dlx @mahinltd/mistrikit@0.1.0 add --agent claude` | Tested on Windows with pnpm 12 |
+| npm global install | `npm install --global @mahinltd/mistrikit` | Tested against published v0.1.0 on Windows with Node.js 26 |
+| npm one-time run | `npx --yes @mahinltd/mistrikit add --agent claude` | Tested in a clean consumer directory against v0.1.0 on Windows with Node.js 26 |
+| pnpm one-time run | `pnpm dlx @mahinltd/mistrikit add --agent claude` | Tested against v0.1.0 on Windows with pnpm 12 |
 | GitHub one-time run | `npx github:mahinltd/mistrikit add --agent claude` | Previously tested on Windows with Node.js 26 |
 | Git clone and global install | See below | Tested on Windows with Node.js 26 |
 
@@ -34,7 +34,7 @@ Yarn, Yarn dlx, Bun, and bunx have not been independently tested. They are not c
 The recommended option is to install the published CLI globally:
 
 ```bash
-npm install --global @mahinltd/mistrikit@0.1.0
+npm install --global @mahinltd/mistrikit
 mistrikit --version
 ```
 
@@ -49,17 +49,19 @@ mistrikit verify
 For a one-time run without a global install:
 
 ```bash
-npx --yes @mahinltd/mistrikit@0.1.0 add --dry-run --agent claude
-npx --yes @mahinltd/mistrikit@0.1.0 add --agent claude
+npx --yes @mahinltd/mistrikit add --dry-run --agent claude
+npx --yes @mahinltd/mistrikit add --agent claude
 ```
+
+These unpinned commands use npm's `latest` tag. To reproduce a specific release, append its version, for example `@0.1.0`.
 
 ## Use pnpm
 
 `pnpm dlx` runs the published CLI without a global installation:
 
 ```bash
-pnpm dlx @mahinltd/mistrikit@0.1.0 add --dry-run --agent claude
-pnpm dlx @mahinltd/mistrikit@0.1.0 add --agent claude
+pnpm dlx @mahinltd/mistrikit add --dry-run --agent claude
+pnpm dlx @mahinltd/mistrikit add --agent claude
 ```
 
 ## Install directly from GitHub
@@ -121,10 +123,10 @@ To update installed skills and profiles, run `mistrikit add` again. Unmodified M
 To update the globally installed CLI after a later version is released, install the new version explicitly or use npm's `latest` tag:
 
 ```bash
-npm install --global @mahinltd/mistrikit@latest
+npm install --global @mahinltd/mistrikit
 ```
 
-The current `latest` release is `0.1.0`. For repeatable one-time runs, pin the version in the `npx` or `pnpm dlx` command.
+This installs npm's current `latest` version. For repeatable one-time runs, pin a version in the `npx` or `pnpm dlx` command.
 
 Remove the project or global configuration files with:
 
@@ -136,7 +138,7 @@ mistrikit remove --global
 For a one-time invocation, use the same published package prefix:
 
 ```bash
-npx --yes @mahinltd/mistrikit@0.1.0 remove
+npx --yes @mahinltd/mistrikit remove
 ```
 
 Removing agent files is separate from uninstalling the global CLI:
@@ -151,7 +153,7 @@ Removal deletes only unchanged files recorded by Mistrikit and leaves edited fil
 
 When a user asks to install Mistrikit:
 
-1. Confirm the official project: <https://github.com/mahinltd/mistrikit> and <https://www.npmjs.com/package/@mahinltd/mistrikit>.
+1. Confirm the official project: <https://github.com/mahinltd/mistrikit> and <https://www.npmjs.com/package/@mahinltd/mistrikit>. Check the current release with `npm view @mahinltd/mistrikit version`.
 2. Read this guide and [COMPATIBILITY.md](COMPATIBILITY.md); do not claim universal discovery or unsupported targets.
 3. Check Node.js with `node --version`, then use `doctor` or ask which supported tool they want.
 4. Explain the target directories and changes, and ask before modifying the project or user profile.

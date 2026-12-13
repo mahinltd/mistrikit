@@ -1,5 +1,9 @@
 # Compatibility
 
+Mistrikit is distributed as the [`@mahinltd/mistrikit` npm package](https://www.npmjs.com/package/@mahinltd/mistrikit) and from the [official GitHub repository](https://github.com/mahinltd/mistrikit). See [INSTALLATION.md](INSTALLATION.md) for CLI commands.
+
+The table below describes adapter file locations, not live certification of every tool release. Install only documented targets and check each tool's current official guidance.
+
 Paths checked against public documentation in December 2026. Tools change, so recheck before each release.
 "Checked" means the documented location, not a live test inside the tool.
 The CI matrix uses the current hosted Windows, macOS, and Ubuntu runners; it does not separately certify every release of Windows 10/11 or Linux distribution.

@@ -19,7 +19,8 @@
 - [ ] Enable GitHub private vulnerability reporting
 - [x] Publish `@mahinltd/mistrikit@0.1.0` and verify the registry package metadata
 - [ ] Create the matching `v0.1.0` Git tag and GitHub release notes after maintainer review
-- [ ] Refresh the npm-hosted README in the next approved release; published `0.1.0` cannot be edited in place
+- [x] Prepare corrected npm README and metadata in local `0.1.1` patch candidate
+- [ ] Publish `0.1.1` only after explicit maintainer approval; published `0.1.0` cannot be edited in place
 - Do not publish a later version without explicit maintainer approval
 
 ## Distribution status

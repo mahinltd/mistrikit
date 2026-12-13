@@ -1,10 +1,11 @@
 # Changelog
 
-## Unreleased
+## 0.1.1 (prepared; not published)
 
-- Updated repository installation and agent-discovery documentation to reflect the published npm release.
-- Documented tested npm/npx/pnpm flows and the approval-based process for future releases.
-- Queue the corrected README for the next approved npm release; the README embedded in published `0.1.0` cannot be replaced in place.
+- Correct the npm README and make npm the primary installation option; use version-neutral install commands.
+- Align English and Bengali READMEs, installation and compatibility guides, and AI-agent discovery pointers.
+- Improve npm description and keywords for AI engineering, coding agents, and developer tools.
+- This patch candidate does not change the package name or modify the published `0.1.0` release.
 
 ## 0.1.0 — 2026-12-14
 

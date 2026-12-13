@@ -1,7 +1,7 @@
 {
   "name": "@mahinltd/mistrikit",
-  "version": "0.1.0",
-  "description": "Universal AI engineering toolkit with reusable skills and specialist agents for AI coding tools.",
+  "version": "0.1.1",
+  "description": "Universal AI Engineering Toolkit — reusable skills and specialist AI agents for Claude Code, Codex, Gemini CLI, Cursor, GitHub Copilot, and more.",
   "type": "module",
   "repository": {
     "type": "git",
@@ -16,7 +16,7 @@
   "publishConfig": { "access": "public" },
   "engines": { "node": ">=22" },
   "scripts": { "test": "node --test" },
-  "keywords": ["mistrikit", "ai-engineering", "agent-skills", "ai-agents", "claude-code", "codex", "gemini-cli", "antigravity", "cursor", "copilot"],
+  "keywords": ["mistrikit", "ai-engineering", "ai-coding-agents", "agent-skills", "ai-agents", "claude-code", "codex", "gemini-cli", "antigravity", "cursor", "github-copilot", "copilot", "developer-tools"],
   "license": "MIT",
   "author": "Mridul Ishaque Molla"
 }
